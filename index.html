@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Api</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Shopping app</h1>
+
+    <div id="container">
+        
+         
+    </div>
+
+
+
+
+    <script>
+        const productdiv = document.getElementById("container");
+        const apiUrl= "https://fakestoreapi.com/products";
+    fetch(apiUrl)
+        .then(res => res.json())
+        .then(data => {{
+            console.log(data)
+           data.forEach(element => {
+            console.log(element.title)
+            productdiv.innerHTML +=`
+           <div class="product">
+                <img id="img" src="${element.image}" alt="${element.title}"/>
+                <div class="product-title">${element.title}</div>
+                <div class="price">₹ ${element.price}</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+          `;
+            
+           });
+
+        }}).catch(error => {
+            productdiv.innerHTML = "<p>Error loading products</p>";
+            console.error(error);
+        });
+    </script>
+
+</body>
+
+
+
+</html>

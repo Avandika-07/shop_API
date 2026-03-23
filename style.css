@@ -1,0 +1,28 @@
+
+h1{
+ text-align: center;
+}
+
+#container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap: 40px;
+
+
+}
+.product{
+    width: 300px;
+    height: 300px;
+    border: 2px solid black;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: 10px;
+    
+}
+#img{
+    width: 150px;
+    height: 200px;
+
+}
